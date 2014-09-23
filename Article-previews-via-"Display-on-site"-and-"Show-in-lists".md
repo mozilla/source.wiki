@@ -1,8 +1,8 @@
 When you are signed in as a site admin, you can use the "View on site" link to preview any article regardless of its publish settings. Set "Display on site" to False, and no one but admins can see the story.
 
-However, sometimes you want to share a preview with someone who doesn't have admin privileges. If you set "Display on site" to True, but mark "Show in lists" False, you can give that story link to anyone and they'll be able to see it live on the Source site. Just like the Google Docs setting "anyone with this link can access the doc."
+However, sometimes you want to share a preview with someone who doesn't have admin privileges. If you set "Display on site" to True but mark "Show in lists" False, you can give that story link to anyone and they'll be able to see it live on the Source site. Just like the Google Docs setting "anyone with this link has access."
 
-By setting "Show in lists" False, the article will NOT:
+By setting "Show in lists" to False, the article will NOT:
 
 * Show up on the homepage
 * Show up on any section or tag pages
