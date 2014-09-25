@@ -49,6 +49,18 @@ The jobs page displays all live records in reverse chronological order, accordin
 Job records also are displayed on the associated **Organization** detail page, under a "Job openings" header just below the standard set of contact information.
 
 ### Automatic tasks
-A management command called `tweet_new_jobs` can be used manually, but is designed to run on a cron. The task will look for the first three Job records where the **Tweeted At** timestamp is blank, in order from oldest **Listing start date** to newest. It uses the Twitter API to automatically post an alert for each of these records to the [@SourceJobsTest](http://twitter.com/SourceJobsTest) account. Only three records are retrieved at a time to avoid overwhelming readers' timelines with an annoyingly massive series of posts. Ideally, we will run the `tweet_new_jobs` task hourly, from about noon to 8 p.m. Eastern.
+
+**tweet_new_jobs**
+
+The `tweet_new_jobs` management command can be used manually, but is designed to run on a cron. The task will look for the first three Job records where the **Tweeted At** timestamp is blank, in order from oldest **Listing start date** to newest. It uses the Twitter API to automatically post an alert for each of these records to the [@SourceJobsTest](http://twitter.com/SourceJobsTest) account. Only three records are retrieved at a time to avoid overwhelming readers' timelines with an annoyingly massive series of posts. Ideally, we will run the `tweet_new_jobs` task hourly, from about noon to 8 p.m. Eastern.
 
 Each tweet is created by randomly selecting a Madlibs-style template, which adds the **Job name** and **Organization** name to the appropriate places. A URL is appended to the end of the tweet, using the **URL** value if it exists, otherwise falling back to a link to the Source jobs page. These Madlibs-style templates are intended to provide some variety to the listings on Twitter, but we can easily switch to a standardized tweet template if that seems like a better idea.
+
+**job_post_reminders**
+
+The `job_post_reminders` management command is also designed to run on a cron. The task will find all the Organizations that currently have jobs listed, and send them an email reminder saying:
+
+* Here's what we have posted for you right now
+* Do you need to update anything or add a new listing?
+
+This task currently fires off once a month.
